@@ -81,6 +81,8 @@ const views = [
 ] as const;
 
 export default function CalendarPage() {
+  const today = seoulDay();
+  const currentMonth = today.slice(0, 7);
   const catalog=useServiceCatalog();
   const currentUser = useAdminSession();
   const scope = currentUser && `${currentUser.id}:${currentUser.memberType}`;
@@ -94,7 +96,7 @@ export default function CalendarPage() {
   const [calendarView, setCalendarView] = useState<View>("dayGridMonth");
   const [snapshot, setSnapshot] = useState<CalendarSnapshot>();
   const [range, setRange] = useState<Range>();
-  const [displayDate, setDisplayDate] = useState(seoulDay());
+  const [displayDate, setDisplayDate] = useState(today);
   const [reload, setReload] = useState(0);
   const [error, setError] = useState("");
 
@@ -485,7 +487,7 @@ export default function CalendarPage() {
             plugins={[dayGridPlugin, interactionPlugin]}
             locale={zhLocale}
             initialView="dayGridMonth"
-            initialDate={seoulDay()}
+            initialDate={today}
             timeZone="UTC"
             now={() => new Date(Date.now() + 9 * 3600000).toISOString()}
             headerToolbar={false}
@@ -495,6 +497,9 @@ export default function CalendarPage() {
             eventOrder="start,priority,restOrder,timeSlot,nailArtist,id"
             eventOrderStrict
             eventContent={renderEvent}
+            dayCellClassNames={({ date }) =>
+              dateKey(date).slice(0, 7) < currentMonth ? ["cal-past-month"] : []
+            }
             dayCellContent={(info) => info.dayNumberText.replace(/日$/, "")}
             height={compact ? "100%" : "auto"}
             contentHeight={compact ? undefined : "auto"}
