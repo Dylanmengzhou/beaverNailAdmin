@@ -82,7 +82,6 @@ const views = [
 
 export default function CalendarPage() {
   const today = seoulDay();
-  const currentMonth = today.slice(0, 7);
   const catalog=useServiceCatalog();
   const currentUser = useAdminSession();
   const scope = currentUser && `${currentUser.id}:${currentUser.memberType}`;
@@ -498,7 +497,7 @@ export default function CalendarPage() {
             eventOrderStrict
             eventContent={renderEvent}
             dayCellClassNames={({ date }) =>
-              dateKey(date).slice(0, 7) < currentMonth ? ["cal-past-month"] : []
+              dateKey(date).slice(0, 7) !== month ? ["cal-outside-month"] : []
             }
             dayCellContent={(info) => info.dayNumberText.replace(/日$/, "")}
             height={compact ? "100%" : "auto"}
